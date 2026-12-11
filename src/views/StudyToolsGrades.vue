@@ -168,13 +168,16 @@ function median(valueArray = []) {
         Importeer je eerder geback-upte cijferoverzicht met onderstaande knop.
     </Teleport>
     <Teleport to="#hero-buttons">
-        <Button icon="upload" class="hero" @click="input.click()">{{ $i18n('Import grades') }}</Button>
+        <Button icon="upload" class="hero" @click="input.click()">{{ $i18n('importGrades') }}</Button>
         <input type="file" accept="application/JSON" @change="fileChanged"
             @input="grades.scrollIntoView({ behavior: 'smooth' })" ref="input" id="input" style="display: none;">
     </Teleport>
     <Teleport to="#hero-icon">
         <Icon>school</Icon>
     </Teleport> -->
+
+    <input type="file" accept="application/JSON" @change="fileChanged"
+        @input="grades.scrollIntoView({ behavior: 'smooth' })" ref="input" id="input" style="display: none;">
 
     <section ref="grades" id="grades" :class="asideVisible ? 'full max-full' : 'full max-full hide-aside'">
         <Heading2 icon="summarize" v-if="view.calculator.state">Cijfercalculator</Heading2>
@@ -195,10 +198,10 @@ function median(valueArray = []) {
                 v-if="list.length > 0 && excludedSubjects.size > 0 && excludedSubjects.size < list.length - 1 && !view.calculator.state">
                 Selectie omkeren
             </Button>
-            <Button key="import-big" icon="upload" :title="$i18n('Import grades')" @click="input.click()"
+            <Button key="import-big" icon="upload" :title="$i18n('importGrades')" @click="input.click()"
                 v-if="list.length < 1">{{
-                    $i18n('Import grades') }}</Button>
-            <Button key="import-small" icon="upload" class="secondary" :title="$i18n('Import grades')"
+                    $i18n('importGrades') }}</Button>
+            <Button key="import-small" icon="upload" class="secondary" :title="$i18n('importGrades')"
                 @click="input.click()" v-else></Button>
             <Button key="aside-toggler" role="checkbox" class="secondary" title="Zijpaneel weergeven of verbergen"
                 :icon="asideVisible ? 'right_panel_close' : 'right_panel_open'" :filled="asideVisible"
@@ -230,7 +233,7 @@ function median(valueArray = []) {
                 </tr>
             </table>
             <p v-show="list.length === 0">Je cijferoverzicht zal hier verschijnen wanneer je deze hebt geüpload met
-                de knop "{{ $i18n('Import grades') }}".</p>
+                de knop "{{ $i18n('importGrades') }}".</p>
         </div>
 
         <TransitionGroup name="aside" tag="div" id="aside">
